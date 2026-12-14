@@ -11,7 +11,7 @@ function App() {
         <Route path="/" element={<SharedLayout/>}>
         
         <Route index  element={<div>home</div>}/>
-        <Route path="products" element={<ProductsList/>}/>
+       
         <Route path="products" element={<AddProduct/>}/>
         <Route path="products/:productId" element={<UpdateProduct/>}/>
         <Route path="*" element={<div>ERROR</div>}/>
