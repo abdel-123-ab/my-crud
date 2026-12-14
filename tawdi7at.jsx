@@ -103,3 +103,6 @@ push: هو أمر رفع الملفات.
 
 powershell
 Test-Path "C:\Program Files\Git\cmd\git.exe"
+
+
+
