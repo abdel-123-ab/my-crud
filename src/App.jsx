@@ -12,7 +12,7 @@ function App() {
         
         <Route index  element={<div>home</div>}/>
         <Route path="products" element={<ProductsList/> } />
-        <AddProduct/>
+        
         <Route path="products/:productId" element={<UpdateProduct/>}/>
         <Route path="*" element={<div>ERROR</div>}/>
         </Route>
