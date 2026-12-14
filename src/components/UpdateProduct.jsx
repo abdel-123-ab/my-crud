@@ -14,10 +14,16 @@ function UpdateProduct() {
        const findProduct = products.find(product=>product.id === Number(productId));// lazim ta7wil productId ila number
       // console.log("findProduct is",findProduct)
 
+      const [controlId,setControlId] = useState(null)
+       if (!/^\d+$/.test(productId)){
+        setControlId("ID not Numeric!")
+        return 
+       }
+
       const [title, setTitle] = useState("");
       const [price, setPrice] = useState("");
 
- //  إذا كانت القائمة فارغة (مثلاً عند تحديث الصفحة)، نجلب المنتجات من السيرفر
+ // إذا كانت القائمة فارغة (مثلاً عند تحديث الصفحة)، نجلب المنتجات من السيرفر
  useEffect(() => {
  if (products.length===0 ){
     dispatch(getProducts());
@@ -59,6 +65,10 @@ function UpdateProduct() {
 
   return (
     <>
+      {controlID ? <p>{controlID}</p> 
+      
+      : 
+      <div>
       <h2>Update product</h2>
        <p>{`ID is = ${productId}` }</p>
        <p>{success}</p>
@@ -80,6 +90,8 @@ function UpdateProduct() {
         />
         <button type="submit">Update Product</button>
       </form> 
+      </div>
+      }
     </>
   );
 }
