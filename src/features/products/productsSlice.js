@@ -1,12 +1,13 @@
 import { createSlice, createAsyncThunk} from "@reduxjs/toolkit";
 import axios from "axios";
 
+const API_URL = import.meta.env.VITE_API_BASE_URL;
 // getProducts
 export const getProducts = createAsyncThunk(
   "products/getProducts",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get("https://real-fdd5.onrender.com/products");
+      const response = await axios.get(`${API_URL}/products`);
       return response.data;
      
     } catch (error) {
@@ -35,7 +36,7 @@ export const addProduct = createAsyncThunk(
     // console.log(orderedProduct);
     try {
       const response = await axios.post(
-        "https://real-fdd5.onrender.com/products",
+        `${API_URL}/products`,
        newProduct, //orderedProduct
       );
       
@@ -54,7 +55,7 @@ export const deleteProduct = createAsyncThunk("products/deleteProduct",
 
     async(id,{rejectWithValue})=>{
         try{
-             const response =await axios.delete(`https://real-fdd5.onrender.com/products/${id}`)
+             const response =await axios.delete(`${API_URL}/products/${id}`)
         return response.data;   // { message }      awwal mara kanat //return id
         }
        catch(error){
@@ -69,7 +70,7 @@ export const updateProduct = createAsyncThunk("products/updateProduct",
 
     async(updatedProduct,{rejectWithValue})=>{
      try{
-       const response = await axios.put(`https://real-fdd5.onrender.com/products/${updatedProduct.id}`,updatedProduct.updateData)
+       const response = await axios.put(`${API_URL}/products/${updatedProduct.id}`,updatedProduct.updateData)
        return response.data;
      }catch(error){
     return rejectWithValue(error.response?.data?.message || error.message);
